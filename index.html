@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Решение системы методом Крамера</title>
+</head>
+<body>
+    <h4>408456</h4>
+
+    <p>
+        <label><input type="number" id="n1">x + <input type="number" id="n2">y = <input type="number" id="n3"></label>
+    </p>
+    <p>
+        <label><input type="number" id="n4">x + <input type="number" id="n5">y = <input type="number" id="n6"></label>
+    </p>
+
+    <button id="bt">Вычислить</button><br><br>
+
+    <label>x: <input type="text" id="result1" readonly></label><br>
+    <label>y: <input type="text" id="result2" readonly></label>
+
+    <script>
+        function solveKramer() {
+            const n1 = parseFloat(document.getElementById('n1').value);
+            const n2 = parseFloat(document.getElementById('n2').value);
+            const n3 = parseFloat(document.getElementById('n3').value);
+            const n4 = parseFloat(document.getElementById('n4').value);
+            const n5 = parseFloat(document.getElementById('n5').value);
+            const n6 = parseFloat(document.getElementById('n6').value);
+
+            const D = n1 * n5 - n2 * n4;
+            if (D === 0) {
+                document.getElementById('result1').value = 'Нет решения';
+                document.getElementById('result2').value = 'Нет решения';
+                return;
+            }
+
+            const Dx = n3 * n5 - n2 * n6;
+            const Dy = n1 * n6 - n3 * n4;
+
+            document.getElementById('result1').value = (Dx / D).toString();
+            document.getElementById('result2').value = (Dy / D).toString();
+        }
+
+        document.getElementById('bt').onclick = solveKramer;
+    </script>
+</body>
+</html>
