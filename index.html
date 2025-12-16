@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title></title>
 </head>
 <body>
@@ -13,14 +14,14 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       try {
-        var raw = window.location.search;
+        var raw = window.location.search; 
         if (!raw || raw.length < 2) {
           document.title = '';
           document.getElementById('result').textContent = 'Число N не найдено в адресе.';
           return;
         }
 
-        var str = raw.substring(1).trim();
+        var str = raw.substring(1).trim(); 
         var N = parseInt(str, 10);
 
         if (!isFinite(N) || N < 2) {
